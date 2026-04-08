@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".ui.results.DiffViewActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        app:elevation="0dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@drawable/ic_back" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.ToneShift.HeadlineLarge"
+                android:text="Smart Diff View"
+                android:textSize="32sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textAppearance="@style/TextAppearance.ToneShift.BodyLarge"
+                android:text="Compare your original draft with the AI-enhanced version. Track changes in tone, clarity, and impact."
+                android:textColor="@color/on_surface_variant" />
+
+            <!-- Stats Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    app:cardBackgroundColor="@color/surface_container_lowest"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/ghost_border"
+                    app:strokeWidth="1.5dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.ToneShift.LabelMedium"
+                            android:text="READABILITY" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="+12%"
+                            android:textColor="@color/spectrum_purple"
+                            android:textAppearance="@style/TextAppearance.ToneShift.HeadlineLarge"
+                            android:textSize="28sp" />
+
+                        <ProgressBar
+                            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="4dp"
+                            android:layout_marginTop="12dp"
+                            android:progress="70"
+                            android:progressDrawable="@drawable/bg_signature_gradient" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    app:cardBackgroundColor="@color/surface_container_lowest"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/ghost_border"
+                    app:strokeWidth="1.5dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.ToneShift.LabelMedium"
+                            android:text="SENTIMENT" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Confident"
+                            android:textColor="@color/spectrum_blue"
+                            android:textAppearance="@style/TextAppearance.ToneShift.HeadlineLarge"
+                            android:textSize="24sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="4dp"
+                            android:layout_marginTop="12dp"
+                            android:orientation="horizontal">
+                            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/spectrum_blue" android:layout_marginEnd="4dp"/>
+                            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/spectrum_blue" android:layout_marginEnd="4dp"/>
+                            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/spectrum_blue" android:layout_marginEnd="4dp"/>
+                            <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/surface_container_high"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- Key Adjustments -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"
+                android:textAppearance="@style/TextAppearance.ToneShift.LabelMedium"
+                android:text="KEY ADJUSTMENTS" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:chipSpacingHorizontal="12dp">
+
+                <com.google.android.material.chip.Chip
+                    style="@style/Widget.ToneShift.ActionChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Removed Passive Voice"
+                    android:textColor="@color/spectrum_purple" />
+
+                <com.google.android.material.chip.Chip
+                    style="@style/Widget.ToneShift.ActionChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Stronger Verbs"
+                    android:textColor="@color/spectrum_pink" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <!-- Main Diff Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                app:cardBackgroundColor="@color/surface_container_lowest"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/ghost_border"
+                app:strokeWidth="1.5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View android:layout_width="8dp" android:layout_height="8dp" android:background="@color/spectrum_pink" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="REMOVED" android:layout_marginStart="8dp" android:textAppearance="@style/TextAppearance.ToneShift.LabelMedium"/>
+
+                        <View android:layout_width="8dp" android:layout_height="8dp" android:layout_marginStart="24dp" android:background="@color/spectrum_blue" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ADDED" android:layout_marginStart="8dp" android:textAppearance="@style/TextAppearance.ToneShift.LabelMedium"/>
+
+                        <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+
+                        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_copy" app:tint="@color/on_surface_variant" android:contentDescription="Copy" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvDetailedDiff"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="32dp"
+                        android:textAppearance="@style/TextAppearance.ToneShift.BodyLarge"
+                        android:textSize="18sp"
+                        tools:text="Subject: A quick question about the upcoming Strategic Partnership Review: Q3 Deliverables..." />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="48dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRevert"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="0dp"
+                            android:layout_height="56dp"
+                            android:layout_weight="1"
+                            android:text="REVERT"
+                            android:textAppearance="@style/TextAppearance.ToneShift.LabelMedium"
+                            android:textColor="@color/on_surface_variant" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnApply"
+                            android:layout_width="0dp"
+                            android:layout_height="56dp"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1.5"
+                            android:backgroundTint="@android:color/transparent"
+                            android:background="@drawable/bg_signature_gradient"
+                            android:text="APPLY CHANGES"
+                            android:textAppearance="@style/TextAppearance.ToneShift.LabelMedium"
+                            android:textColor="@color/on_primary"
+                            app:backgroundTint="@null" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="48dp" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

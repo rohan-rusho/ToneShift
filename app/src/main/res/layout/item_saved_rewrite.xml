@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="24dp"
+    app:cardBackgroundColor="@color/surface_container_lowest"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="6dp"
+    app:strokeColor="@color/ghost_border"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/tvToneBadge"
+                style="@style/Widget.ToneShift.ActionChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:textAppearance="@style/TextAppearance.ToneShift.LabelMedium"
+                tools:text="PROFESSIONAL" />
+
+            <ImageView
+                android:id="@+id/btnFavorite"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:src="@drawable/ic_favorite"
+                app:tint="@color/spectrum_purple"
+                android:contentDescription="Favorite" />
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textAppearance="@style/TextAppearance.ToneShift.HeadlineLarge"
+            android:textSize="20sp"
+            tools:text="Client Project Update" />
+
+        <TextView
+            android:id="@+id/tvTimestamp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.ToneShift.LabelMedium"
+            tools:text="Saved 2 hours ago" />
+
+        <!-- Original Text Box -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_ghost_border_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ORIGINAL"
+                android:textAppearance="@style/TextAppearance.ToneShift.LabelSmall"
+                android:textColor="@color/on_surface_variant"
+                android:alpha="0.5"
+                android:letterSpacing="0.1" />
+
+            <TextView
+                android:id="@+id/tvOriginalSnippet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textAppearance="@style/TextAppearance.ToneShift.BodyMedium"
+                android:textColor="@color/on_surface_variant"
+                tools:text="&quot;Hey, just wanted to check if you looked at the thing I sent yesterday? Need to know soon.&quot;" />
+        </LinearLayout>
+
+        <!-- Rewritten Text Box -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@color/surface_container_low"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="REFINED"
+                android:textAppearance="@style/TextAppearance.ToneShift.LabelSmall"
+                android:textColor="@color/spectrum_purple"
+                android:letterSpacing="0.1" />
+
+            <TextView
+                android:id="@+id/tvRewrittenSnippet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textAppearance="@style/TextAppearance.ToneShift.BodyLarge"
+                android:textColor="@color/on_surface"
+                tools:text="&quot;I hope you're having a productive week. I am following up on the proposal sent yesterday...&quot;" />
+        </LinearLayout>
+
+        <!-- Action Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCopy"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="COPY"
+                android:textAppearance="@style/TextAppearance.ToneShift.LabelMedium"
+                android:textColor="@color/spectrum_purple"
+                app:icon="@drawable/ic_copy"
+                app:iconTint="@color/spectrum_purple" />
+
+            <Space
+                android:layout_width="16dp"
+                android:layout_height="wrap_content" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnShare"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SHARE"
+                android:textAppearance="@style/TextAppearance.ToneShift.LabelMedium"
+                android:textColor="@color/on_surface_variant"
+                app:icon="@drawable/ic_share"
+                app:iconTint="@color/on_surface_variant" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

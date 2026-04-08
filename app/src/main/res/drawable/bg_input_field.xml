@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/surface_container_lowest" />
+                    <corners android:radius="8dp" />
+                </shape>
+            </item>
+            <item android:top="198dp"> <!-- Adjusted for a 2px line at bottom of 200dp height, but better to use a specific inset or a separate view if height is dynamic. For now, let's use a bottom-only stroke-like layer. -->
+                <shape android:shape="rectangle">
+                    <size android:height="2dp" />
+                    <gradient
+                        android:angle="0"
+                        android:startColor="#8A2BE2"
+                        android:centerColor="#40A4F4"
+                        android:endColor="#FF84AA"
+                        android:type="linear" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/surface_container_lowest" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</selector>

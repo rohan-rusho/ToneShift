@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:clipToPadding="false"
+    android:paddingBottom="100dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/tvHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Refine your\nmessage."
+            android:textColor="@color/on_surface"
+            android:textSize="42sp"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.ToneShift.HeadlineLarge"
+            android:lineSpacingExtra="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Transform your writing with prismatic precision. Adjust tone, intensity, and style in real-time."
+            android:textColor="@color/on_surface_variant"
+            android:textSize="16sp"
+            android:textAppearance="@style/TextAppearance.ToneShift.BodyMedium"
+            android:lineSpacingMultiplier="1.6" />
+
+        <!-- Input Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/ghost_border">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:background="@color/surface_container_lowest">
+
+                <EditText
+                    android:id="@+id/etInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/transparent"
+                    android:gravity="top"
+                    android:hint="Paste your text here to begin\nthe transformation..."
+                    android:padding="24dp"
+                    android:textAppearance="@style/TextAppearance.ToneShift.BodyLarge"
+                    android:textColor="@color/on_surface"
+                    android:textColorHint="@color/on_surface_variant"
+                    android:textSize="18sp" />
+
+                <ImageView
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_margin="12dp"
+                    android:src="@drawable/ic_resize_handle"
+                    app:tint="@color/on_surface_variant" />
+
+                <View
+                    android:id="@+id/vInputFocusLine"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_alignParentBottom="true"
+                    android:background="@drawable/bg_signature_gradient"
+                    android:visibility="gone" />
+            </RelativeLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="SELECT TONE"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.ToneShift.LabelSmall"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="12sp"
+            android:letterSpacing="0.05" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupTones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:chipSpacingHorizontal="12dp"
+            app:chipSpacingVertical="8dp"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipProfessional"
+                style="@style/Widget.ToneShift.ActionChip.Gradient"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Professional"
+                android:checked="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipCasual"
+                style="@style/Widget.ToneShift.ActionChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Casual" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFriendly"
+                style="@style/Widget.ToneShift.ActionChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Friendly" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipEmpathetic"
+                style="@style/Widget.ToneShift.ActionChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Empathetic" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipUrgent"
+                style="@style/Widget.ToneShift.ActionChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Urgent" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipPoetic"
+                style="@style/Widget.ToneShift.ActionChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Poetic" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="INTENSITY LEVEL"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.ToneShift.LabelSmall"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="12sp"
+            android:letterSpacing="0.05" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toggleGroupIntensity"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            app:checkedButton="@+id/btnBalanced"
+            app:singleSelection="true"
+            app:selectionRequired="true"
+            android:background="@drawable/bg_toggle_group"
+            android:padding="4dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSubtle"
+                style="@style/Widget.ToneShift.ToggleButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="Subtle" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBalanced"
+                style="@style/Widget.ToneShift.ToggleButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="Balanced" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHigh"
+                style="@style/Widget.ToneShift.ToggleButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="High" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGenerate"
+            android:layout_width="240dp"
+            android:layout_height="64dp"
+            android:layout_marginTop="40dp"
+            android:layout_gravity="end"
+            android:backgroundTint="@android:color/transparent"
+            android:background="@drawable/bg_signature_gradient"
+            android:text="Generate Rewrite"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.ToneShift.TitleMedium"
+            android:textSize="16sp"
+            android:textColor="@color/white"
+            app:backgroundTint="@null" />
+
+        <!-- Vocabulary Spectrum -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="48dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="#F3F4F5">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Vocabulary Spectrum"
+                        android:textStyle="bold"
+                        android:textAppearance="@style/TextAppearance.ToneShift.TitleMedium"
+                        android:textColor="@color/on_surface"
+                        android:textSize="18sp" />
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_alignParentEnd="true"
+                        android:src="@drawable/ic_sparkle"
+                        app:tint="@color/spectrum_purple" />
+                </RelativeLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Lexical diversity analysis of your current draft."
+                    android:textAppearance="@style/TextAppearance.ToneShift.BodySmall"
+                    android:textColor="@color/on_surface_variant"
+                    android:textSize="14sp" />
+
+                <include
+                    android:id="@+id/layoutProgress"
+                    layout="@layout/layout_vocabulary_progress"
+                    android:layout_width="match_parent"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="24dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="COMMON"
+                        android:textSize="10sp"
+                        android:textColor="@color/on_surface_variant"
+                        android:textAppearance="@style/TextAppearance.ToneShift.LabelSmall" />
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="NUANCED"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:textColor="@color/on_surface_variant"
+                        android:textAppearance="@style/TextAppearance.ToneShift.LabelSmall" />
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="SOPHISTICATED"
+                        android:gravity="end"
+                        android:textSize="10sp"
+                        android:textColor="@color/on_surface_variant"
+                        android:textAppearance="@style/TextAppearance.ToneShift.LabelSmall" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Quick Tip -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="8dp"
+            app:cardBackgroundColor="@color/spectrum_purple">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="QUICK TIP"
+                    android:textColor="#CCFFFFFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:textAppearance="@style/TextAppearance.ToneShift.LabelSmall"
+                    android:letterSpacing="0.05" />
+                <TextView
+                    android:id="@+id/tvQuickTip"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Use active voice to\nsound more\nauthoritative."
+                    android:textColor="@color/white"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textAppearance="@style/TextAppearance.ToneShift.HeadlineSmall" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnApplyAutoFix"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Apply Auto-Fix"
+                    android:backgroundTint="#33FFFFFF"
+                    app:cornerRadius="20dp"
+                    android:textAllCaps="false"
+                    android:textSize="12sp"
+                    android:textAppearance="@style/TextAppearance.ToneShift.LabelMedium" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="48dp"
+            android:text="1.2k"
+            android:textColor="@color/spectrum_purple"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.ToneShift.HeadlineLarge" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Words rewritten today across 14 sessions.\nYour ToneShift score is in the top 5% of\npremium users."
+            android:textColor="@color/on_surface_variant"
+            android:lineSpacingMultiplier="1.4"
+            android:textSize="14sp"
+            android:textAppearance="@style/TextAppearance.ToneShift.BodyMedium" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:orientation="horizontal">
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/white">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_efficiency"
+                        app:tint="@color/spectrum_purple" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="EFFICIENCY"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/on_surface_variant"
+                        android:textAppearance="@style/TextAppearance.ToneShift.LabelSmall" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="+24%"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/on_surface"
+                        android:textAppearance="@style/TextAppearance.ToneShift.TitleLarge" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/white">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_privacy"
+                        app:tint="@color/spectrum_blue" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="PRIVACY"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/on_surface_variant"
+                        android:textAppearance="@style/TextAppearance.ToneShift.LabelSmall" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Encrypted"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/on_surface"
+                        android:textAppearance="@style/TextAppearance.ToneShift.TitleMedium" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
